@@ -1,0 +1,122 @@
+.sidebar {
+  position: fixed;
+  top: var(--navbar-h);
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 12px;
+  background: rgba(8, 11, 24, 0.78);
+  border-right: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sidebar nav {
+  flex: 1;
+}
+.sidebar-group {
+  margin-bottom: 18px;
+}
+.sidebar-group-title {
+  padding: 0 12px 6px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 700;
+}
+.sidebar-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sidebar-item:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.sidebar-item.active {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(77, 163, 255, 0.22), rgba(155, 109, 255, 0.16));
+  border-color: var(--border-strong);
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.sidebar-item.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sidebar-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--blue);
+}
+.sidebar-item.active .sidebar-icon {
+  color: var(--cyan);
+}
+.sidebar-label {
+  flex: 1;
+}
+.sidebar-phase {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--faint);
+}
+.sidebar-foot {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sidebar-foot-title {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.sidebar-scrim {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-102%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    width: min(320px, 86vw);
+    background: rgba(8, 11, 24, 0.96);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: var(--navbar-h) 0 0 0;
+    z-index: 39;
+    background: rgba(2, 4, 12, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .sidebar-scrim.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,107 @@
+.bitstrip-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bitstrip-bytes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.bitstrip-byte {
+  padding: 10px 8px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+  min-width: 0;
+}
+.bitstrip-byte.oui {
+  background: rgba(77, 163, 255, 0.08);
+  border-color: rgba(77, 163, 255, 0.35);
+}
+.bitstrip-byte.nic {
+  background: rgba(155, 109, 255, 0.08);
+  border-color: rgba(155, 109, 255, 0.35);
+}
+.bitstrip-hex {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.bitstrip-bits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.bit {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(4, 7, 18, 0.6);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.bit.one {
+  color: #fff;
+  background: rgba(77, 163, 255, 0.28);
+}
+.bit:hover {
+  transform: scale(1.12);
+  border-color: var(--cyan);
+}
+.bit.special {
+  border-color: rgba(251, 191, 36, 0.7);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+}
+.bit.selected {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+  background: rgba(34, 211, 238, 0.3);
+}
+.bitstrip-byte-label {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--faint);
+}
+.bitstrip-info {
+  margin-top: 16px;
+  min-height: 74px;
+}
+.bitstrip-info-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 14px;
+}
+.bitstrip-info-card p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.bitstrip-info-card.ig,
+.bitstrip-info-card.ul {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+.bitstrip-hint {
+  font-size: 13px;
+  padding-top: 6px;
+}
+.bitstrip.compact .bitstrip-info {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .bitstrip-bytes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .bitstrip-bytes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

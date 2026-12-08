@@ -1,0 +1,16 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+.app-main {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--navbar-h) + 28px) 32px 64px calc(var(--sidebar-w) + 32px);
+  max-width: 1600px;
+}
+
+@media (max-width: 960px) {
+  .app-main {
+    padding: calc(var(--navbar-h) + 20px) 16px 48px;
+  }
+}

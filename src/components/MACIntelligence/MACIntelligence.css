@@ -1,0 +1,136 @@
+.intel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.intel-hero h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  margin: 12px 0 8px;
+  font-weight: 800;
+}
+.intel-hero p {
+  max-width: 72ch;
+}
+.intel-input-row {
+  display: flex;
+  gap: 12px;
+}
+.intel-input-row .input {
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.intel-input-row .btn {
+  white-space: nowrap;
+  min-width: 140px;
+}
+.intel-hint {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.intel-hint .mono {
+  color: var(--cyan);
+}
+.intel-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.example-chip {
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.example-chip:hover {
+  border-color: var(--blue);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.intel-net {
+  margin-top: 20px;
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 16px;
+}
+.intel-net summary {
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  list-style-position: inside;
+}
+.intel-net-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.intel-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.intel-mac {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.intel-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intel-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(6, 8, 18, 0.6);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: calc(var(--navbar-h) + 8px);
+  z-index: 20;
+  scrollbar-width: thin;
+}
+.intel-tab {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+.intel-tab:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.intel-tab.active {
+  color: #fff;
+  background: linear-gradient(120deg, rgba(77, 163, 255, 0.3), rgba(155, 109, 255, 0.3));
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 640px) {
+  .intel-input-row {
+    flex-direction: column;
+  }
+  .intel-input-row .input {
+    font-size: 16px;
+  }
+  .intel-mac {
+    font-size: 20px;
+  }
+}

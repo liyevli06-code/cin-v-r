@@ -1,0 +1,18 @@
+.split-text {
+  display: inline-block;
+  perspective: 600px;
+}
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}

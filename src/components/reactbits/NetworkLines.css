@@ -1,0 +1,11 @@
+.network-lines {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse at 60% 25%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 60% 25%, #000 25%, transparent 80%);
+}

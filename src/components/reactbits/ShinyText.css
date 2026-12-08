@@ -1,0 +1,21 @@
+.shiny-text {
+  display: inline-block;
+  color: var(--muted);
+  background: linear-gradient(110deg, var(--muted) 35%, #ffffff 50%, var(--muted) 65%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny-sweep var(--shiny-duration, 4s) linear infinite;
+}
+.shiny-text.disabled {
+  animation: none;
+}
+@keyframes shiny-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}

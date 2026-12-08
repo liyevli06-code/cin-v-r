@@ -1,0 +1,111 @@
+/* MAC Intelligence panelləri üçün ortaq üslublar */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.panel-head h3 {
+  font-size: 20px;
+}
+.panel-head p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+  max-width: 70ch;
+}
+.card-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.big-value {
+  font-size: 26px;
+  font-weight: 700;
+  word-break: break-word;
+}
+.big-value.mono {
+  font-size: 24px;
+  letter-spacing: 0.03em;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 14px;
+}
+.stat-line:last-child {
+  border-bottom: 0;
+}
+.stat-line span:first-child {
+  color: var(--muted);
+}
+.stat-line span:last-child {
+  text-align: right;
+  word-break: break-word;
+}
+.empty-state {
+  text-align: center;
+  padding: 34px 16px;
+  color: var(--muted);
+}
+.empty-state b {
+  display: block;
+  color: var(--text);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.prefix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prefix-chip {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.prefix-chip.current {
+  border-color: var(--purple);
+  background: rgba(155, 109, 255, 0.2);
+}
+.prefix-chip small {
+  color: var(--faint);
+  margin-left: 6px;
+}
+.cmd-list {
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.cmd-list code {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(4, 7, 18, 0.7);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  color: var(--cyan);
+  overflow-x: auto;
+}
