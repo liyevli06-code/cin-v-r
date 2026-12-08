@@ -12,7 +12,7 @@ export const MODULES = [
   { id: 'intelligence', group: 'core', label: 'MAC Intelligence', short: 'Intelligence', icon: '⌬', ready: true, phase: 1, description: 'MAC ünvanı üzrə tam texniki analiz, istehsalçı və təhlükəsizlik hesabatı.' },
 
   { id: 'validator', group: 'tools', label: 'MAC Validator', icon: '✓', ready: false, phase: 2, description: 'Format yoxlaması və təsnifat.' },
-  { id: 'generator', group: 'tools', label: 'MAC Generator', icon: '⚙', ready: false, phase: 2, description: 'Seçilmiş xüsusiyyətlərə uyğun MAC yaratma.' },
+  { id: 'generator', group: 'tools', label: 'MAC Generator', icon: '⚙', ready: true, phase: 2, description: 'Seçilmiş xüsusiyyətlərə uyğun MAC yaratma.' },
   { id: 'analyzer', group: 'tools', label: 'MAC Analyzer', icon: '⌗', ready: false, phase: 2, description: '48 bitlik quruluşun bayt-bayt analizi.' },
   { id: 'oui', group: 'tools', label: 'OUI Lookup', icon: '⌕', ready: false, phase: 2, description: 'İstehsalçı axtarışı və Vendor Explorer.' },
   { id: 'converter', group: 'tools', label: 'MAC Converter', icon: '⇄', ready: false, phase: 2, description: 'Colon, Hyphen və Dot formatları.' },

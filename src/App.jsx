@@ -7,11 +7,13 @@ import Navbar from './components/Navbar/Navbar.jsx';
 import Sidebar from './components/Sidebar/Sidebar.jsx';
 import Dashboard from './components/Dashboard/Dashboard.jsx';
 import MACIntelligence from './components/MACIntelligence/MACIntelligence.jsx';
+import MACGenerator from './components/MACGenerator/MACGenerator.jsx';
 import './App.css';
 
 const SCREENS = {
   dashboard: Dashboard,
   intelligence: MACIntelligence,
+  generator: MACGenerator,
 };
 
 function Shell() {

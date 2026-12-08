@@ -1,0 +1,80 @@
+.gen {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.gen-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  margin: 12px 0 8px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gen-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.gen-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.gen-radio input {
+  accent-color: var(--purple);
+}
+.gen-radio small {
+  color: var(--faint);
+}
+.gen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.gen-list {
+  display: grid;
+  gap: 10px;
+}
+.gen-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.gen-mac {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  min-width: 230px;
+}
+.gen-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+.gen-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .gen-mac {
+    font-size: 17px;
+    min-width: 0;
+  }
+}
