@@ -1,0 +1,14 @@
+.eth-hex {
+  min-height: 120px;
+}
+.eth-fcs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.eth-fcs .input {
+  padding: 7px 10px;
+  width: auto;
+}

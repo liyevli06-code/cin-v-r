@@ -1,0 +1,28 @@
+.pv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+.pv-layer {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  opacity: 0.35;
+  transition: opacity 0.3s, border-color 0.3s, transform 0.3s;
+}
+.pv-layer.on {
+  opacity: 1;
+  border-style: solid;
+}
+.pv-layer.cur {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(77, 163, 255, 0.35);
+}
+.pv-explain {
+  line-height: 1.6;
+  min-height: 3.2em;
+}
+.chip.example-chip.active {
+  border-color: var(--cyan);
+}

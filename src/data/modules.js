@@ -23,11 +23,11 @@ export const MODULES = [
   M('structure', 'tools', 'MAC Structure', '▥', 2, '48 bitlik quruluşun interaktiv izahı.'),
   M('macvsip', 'tools', 'MAC vs IP', '⇅', 2, 'MAC və IP ünvanlarının müqayisəsi.'),
 
-  M('ethernet', 'analysis', 'Ethernet Frame Analyzer', '▭', 3, 'HEX frame təhlili.', false),
-  M('arp', 'analysis', 'ARP Analyzer', '⇋', 3, 'ARP Request/Reply analizi və simulyatoru.', false),
-  M('mactable', 'analysis', 'MAC Address Table', '☰', 3, 'Switch MAC cədvəli analizi.', false),
-  M('interfaces', 'analysis', 'Interface Inspector', '⎔', 3, 'Şəbəkə interfeysləri (lokal agent ilə).', false),
-  M('packet', 'analysis', 'Packet Visualizer', '▦', 3, 'Paket strukturunun vizual izahı.', false),
+  M('ethernet', 'analysis', 'Ethernet Frame Analyzer', '▭', 3, 'HEX frame təhlili.'),
+  M('arp', 'analysis', 'ARP Analyzer', '⇋', 3, 'ARP Request/Reply analizi və simulyatoru.'),
+  M('mactable', 'analysis', 'MAC Address Table', '☰', 3, 'Switch MAC cədvəli analizi.'),
+  M('interfaces', 'analysis', 'Interface Inspector', '⎔', 3, 'Şəbəkə interfeysləri (lokal agent ilə).'),
+  M('packet', 'analysis', 'Packet Visualizer', '▦', 3, 'Paket strukturunun vizual izahı.'),
 
   M('simulator', 'lab', 'Network Simulator', '◉', 4, '3 PC + Switch simulyasiyası.', false),
   M('topology', 'lab', 'Topology Builder', '⬡', 4, 'Öz virtual şəbəkənizi qurun.', false),

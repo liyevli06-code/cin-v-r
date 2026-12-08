@@ -342,7 +342,18 @@ export function runTraffic(topo, state, { mode, src, dst }) {
     const t = dev(ctx, dst);
     if (!t || t.type === 'switch') return { ok: false, steps: [], state, summary: 'Qəbul edən cihaz seçilməyib.' };
     if (t.id === s.id) return { ok: false, steps: [], state, summary: 'Göndərən və qəbul edən eyni cihaz ola bilməz.' };
-    if (mode === 'data') {
+    if (mode === 'arp') {
+      const ifc = s.interfaces[0];
+      const hop = sameSubnet(ifc.ip, t.interfaces[0].ip, ifc.prefix) ? t.interfaces[0].ip : s.gateway || null;
+      if (!hop) {
+        step(ctx, { type: 'drop', from: s.id, text: `${s.name}: ${t.interfaces[0].ip} başqa şəbəkədədir və gateway yoxdur, ARP sorğusu göndərilmir.` });
+      } else {
+        const mac = resolveArp(ctx, s, ifc, hop);
+        ok = !!mac;
+        if (!mac) step(ctx, { type: 'drop', from: s.id, text: `${s.name}: ${hop} üçün ARP cavabı alınmadı.` });
+      }
+      summary = ok ? `ARP həll olundu: ${s.name} indi ${t.name} ünvanının MAC-ını bilir.` : 'ARP həll olunmadı.';
+    } else if (mode === 'data') {
       ok = sendIp(ctx, s, t, 'Məlumat (IPv4)');
       summary = ok ? `${s.name} → ${t.name}: məlumat çatdırıldı.` : `${s.name} → ${t.name}: məlumat çatdırıla bilmədi.`;
     } else {

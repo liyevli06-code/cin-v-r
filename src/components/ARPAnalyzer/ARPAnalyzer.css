@@ -1,0 +1,47 @@
+.arp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.arp-build summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.arp-parties {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 16px;
+}
+.arp-party {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  min-width: 0;
+}
+.arp-party.sender {
+  border-color: rgba(77, 163, 255, 0.5);
+}
+.arp-party.target {
+  border-color: rgba(155, 109, 255, 0.5);
+}
+.arp-val {
+  font-size: 18px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.arp-arrow {
+  align-self: center;
+  font-size: 28px;
+  color: var(--cyan);
+}
+@media (max-width: 720px) {
+  .arp-parties {
+    flex-direction: column;
+  }
+  .arp-arrow {
+    transform: rotate(90deg);
+  }
+}

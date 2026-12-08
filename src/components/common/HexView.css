@@ -1,0 +1,81 @@
+.hexview {
+  font-size: 13.5px;
+  overflow-x: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(4, 7, 18, 0.7);
+}
+.hex-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 2px 0;
+  white-space: nowrap;
+}
+.hex-off {
+  color: var(--faint);
+}
+.hex-bytes {
+  display: inline-flex;
+  gap: 2px;
+}
+.hex-b {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  padding: 1px 3px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.hex-b.gap {
+  margin-right: 8px;
+}
+.hex-b:hover {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+}
+.hex-b.sel {
+  outline: 2px solid var(--cyan);
+  color: #fff;
+}
+.hex-ascii {
+  color: var(--faint);
+  letter-spacing: 0.05em;
+}
+.l-eth { color: #8ec5ff; background: rgba(77, 163, 255, 0.18); }
+.l-vlan { color: #67e8f9; background: rgba(34, 211, 238, 0.18); }
+.l-arp { color: #d8c2ff; background: rgba(155, 109, 255, 0.2); }
+.l-ip { color: #86efac; background: rgba(52, 211, 153, 0.16); }
+.l-l4 { color: #fcd34d; background: rgba(251, 191, 36, 0.16); }
+.l-data { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); }
+.l-fcs { color: #fca5a5; background: rgba(248, 113, 113, 0.18); }
+
+.layer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.layer-legend .chip.eth { color: #8ec5ff; border-color: rgba(77, 163, 255, 0.5); }
+.layer-legend .chip.vlan { color: #67e8f9; border-color: rgba(34, 211, 238, 0.5); }
+.layer-legend .chip.arp { color: #d8c2ff; border-color: rgba(155, 109, 255, 0.5); }
+.layer-legend .chip.ip { color: #86efac; border-color: rgba(52, 211, 153, 0.5); }
+.layer-legend .chip.l4 { color: #fcd34d; border-color: rgba(251, 191, 36, 0.5); }
+.layer-legend .chip.data { color: #cbd5e1; }
+.layer-legend .chip.fcs { color: #fca5a5; border-color: rgba(248, 113, 113, 0.5); }
+.field-detail {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.field-detail p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}

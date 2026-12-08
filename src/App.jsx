@@ -16,6 +16,11 @@ import MACComparison from './components/MACComparison/MACComparison.jsx';
 import BatchAnalyzer from './components/BatchAnalyzer/BatchAnalyzer.jsx';
 import MACStructure from './components/MACStructure/MACStructure.jsx';
 import MACvsIP from './components/MACvsIP/MACvsIP.jsx';
+import EthernetAnalyzer from './components/EthernetAnalyzer/EthernetAnalyzer.jsx';
+import ARPAnalyzer from './components/ARPAnalyzer/ARPAnalyzer.jsx';
+import MACAddressTable from './components/MACAddressTable/MACAddressTable.jsx';
+import InterfaceInspector from './components/InterfaceInspector/InterfaceInspector.jsx';
+import PacketVisualizer from './components/PacketVisualizer/PacketVisualizer.jsx';
 import './App.css';
 
 const SCREENS = {
@@ -30,6 +35,11 @@ const SCREENS = {
   batch: BatchAnalyzer,
   structure: MACStructure,
   macvsip: MACvsIP,
+  ethernet: EthernetAnalyzer,
+  arp: ARPAnalyzer,
+  mactable: MACAddressTable,
+  interfaces: InterfaceInspector,
+  packet: PacketVisualizer,
 };
 
 function Shell() {
