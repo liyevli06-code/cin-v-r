@@ -11,7 +11,7 @@ const bitRole = (i) => {
 };
 
 /** 48 bitlik MAC quruluşunu göstərir. Hər bitə klikləmək izah açır. */
-export default function BitStrip({ hex, compact = false }) {
+export default function BitStrip({ hex, compact = false, onFlip = null }) {
   const bits = getBits(hex);
   const [selected, setSelected] = useState(null);
   const infoRef = useRef(null);
@@ -66,6 +66,11 @@ export default function BitStrip({ hex, compact = false }) {
               {role.title} · mövqe {selected + 1}/48 (bayt {Math.floor(selected / 8) + 1}, bit {(selected % 8) + 1}) = <span className="mono">{bits[selected]}</span>
             </b>
             <p>{role.text}</p>
+            {onFlip && (
+              <button type="button" className="btn btn-sm" style={{ marginTop: 10 }} onClick={() => onFlip(selected)}>
+                Bu biti çevir ({bits[selected]} → {bits[selected] ? 0 : 1})
+              </button>
+            )}
           </div>
         ) : (
           <p className="muted bitstrip-hint">Bitə klikləyin: funksiyasının izahı burada açılacaq.</p>

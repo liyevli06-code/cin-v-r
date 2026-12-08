@@ -1,0 +1,48 @@
+.conv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.conv-item {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.conv-label {
+  font-size: 13px;
+}
+.conv-value {
+  font-size: 20px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.conv-case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+.conv-out {
+  margin-top: 14px;
+  min-height: 130px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(4, 7, 18, 0.7);
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 13.5px;
+}
+@media (max-width: 720px) {
+  .conv-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,33 @@
+.struct-stage .bitstrip-byte,
+.struct-stage .bit {
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+.struct-stage.focus-oui .bitstrip-byte.nic,
+.struct-stage.focus-nic .bitstrip-byte.oui {
+  opacity: 0.22;
+  filter: grayscale(0.7);
+}
+.struct-stage.focus-ig .bitstrip-byte:not(:first-child),
+.struct-stage.focus-ul .bitstrip-byte:not(:first-child) {
+  opacity: 0.22;
+  filter: grayscale(0.7);
+}
+.struct-stage.focus-ig .bitstrip-byte:first-child .bit:not(:nth-child(8)),
+.struct-stage.focus-ul .bitstrip-byte:first-child .bit:not(:nth-child(7)) {
+  opacity: 0.25;
+}
+.struct-caption {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  min-height: 82px;
+}
+.struct-step {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}

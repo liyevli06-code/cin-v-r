@@ -1,0 +1,15 @@
+.batch-text {
+  min-height: 190px;
+}
+.batch-stat .big-value {
+  font-size: 28px;
+}
+.batch-ok {
+  color: var(--ok);
+}
+.batch-danger {
+  color: var(--danger);
+}
+.batch-warn {
+  color: var(--warn);
+}

@@ -1,0 +1,51 @@
+.cmp-err {
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: 13px;
+}
+.cmp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.cmp-label {
+  width: 40px;
+  flex: none;
+  font-size: 13px;
+}
+.cmp-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.cmp-bit {
+  width: 18px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(4, 7, 18, 0.6);
+  font-size: 12px;
+  color: var(--muted);
+}
+.cmp-bit.gap {
+  margin-right: 8px;
+}
+.cmp-bit.diff {
+  background: rgba(248, 113, 113, 0.28);
+  border-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.35);
+}
+@media (max-width: 720px) {
+  .cmp-bit {
+    width: 12px;
+    height: 20px;
+    font-size: 10px;
+  }
+  .cmp-bit.gap {
+    margin-right: 4px;
+  }
+}

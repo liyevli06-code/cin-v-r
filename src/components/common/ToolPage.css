@@ -1,0 +1,36 @@
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.tool-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  margin: 12px 0 8px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tool-desc {
+  max-width: 78ch;
+}
+.tool-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.example-chip {
+  cursor: pointer;
+  font-family: inherit;
+}
+.example-chip:hover {
+  border-color: var(--blue);
+  color: var(--text);
+}

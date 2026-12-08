@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useToolkit } from '../../context/ToolkitContext.jsx';
 import { analyzeMac, formatMac, generateMac, MAC_FORMATS } from '../../utils/macUtils.js';
-import useReveal from '../../hooks/useReveal.js';
+import ToolPage from '../common/ToolPage.jsx';
 import CopyButton from '../common/CopyButton.jsx';
 import { downloadBlob } from '../../utils/exportUtils.js';
 import './MACGenerator.css';
@@ -25,9 +25,6 @@ export default function MACGenerator() {
   const [format, setFormat] = useState('colon');
   const [count, setCount] = useState(1);
   const [items, setItems] = useState(() => [generateMac({ cast: 'unicast', administration: 'universal' }, randomBytes())]);
-  const rootRef = useRef(null);
-
-  useReveal(rootRef, []);
 
   const generate = () => {
     const rnd = randomBytes();
@@ -45,14 +42,8 @@ export default function MACGenerator() {
   };
 
   return (
-    <div className="gen" ref={rootRef}>
-      <header data-reveal>
-        <span className="chip purple">Mərhələ 2 · MAC alətləri</span>
-        <h1 className="gen-title">MAC Generator</h1>
-        <p className="muted">Seçilmiş xüsusiyyətlərə uyğun təsadüfi MAC ünvanı yaradır. I/G və U/L bitləri seçiminizə görə düzgün qurulur.</p>
-      </header>
-
-      <div className="card" data-reveal>
+    <ToolPage title="MAC Generator" phase="Mərhələ 2 · MAC alətləri" description="Seçilmiş xüsusiyyətlərə uyğun təsadüfi MAC ünvanı yaradır. I/G və U/L bitləri seçiminizə görə düzgün qurulur.">
+      <div className="card">
         <div className="grid grid-3">
           <fieldset className="gen-field">
             <legend className="field-label">Ötürmə növü (I/G biti)</legend>
@@ -87,7 +78,7 @@ export default function MACGenerator() {
         )}
       </div>
 
-      <div className="card" data-reveal>
+      <div className="card">
         <div className="card-title">Yaradılmış ünvanlar ({items.length})</div>
         <div className="gen-list">
           {details.map(({ hex, a }) => (
@@ -109,6 +100,6 @@ export default function MACGenerator() {
           Ünvanlar təsadüfi yaradılır, heç bir istehsalçıya aid deyil və real cihazın MAC ünvanını dəyişmir. Test, öyrənmə və simulyasiya üçündür. Universal seçimdə təsadüfi OUI IEEE bazasında qeydiyyatlı olmaya bilər.
         </p>
       </div>
-    </div>
+    </ToolPage>
   );
 }

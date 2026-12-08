@@ -8,12 +8,28 @@ import Sidebar from './components/Sidebar/Sidebar.jsx';
 import Dashboard from './components/Dashboard/Dashboard.jsx';
 import MACIntelligence from './components/MACIntelligence/MACIntelligence.jsx';
 import MACGenerator from './components/MACGenerator/MACGenerator.jsx';
+import MACValidator from './components/MACValidator/MACValidator.jsx';
+import MACAnalyzer from './components/MACAnalyzer/MACAnalyzer.jsx';
+import OUILookup from './components/OUILookup/OUILookup.jsx';
+import MACConverter from './components/MACConverter/MACConverter.jsx';
+import MACComparison from './components/MACComparison/MACComparison.jsx';
+import BatchAnalyzer from './components/BatchAnalyzer/BatchAnalyzer.jsx';
+import MACStructure from './components/MACStructure/MACStructure.jsx';
+import MACvsIP from './components/MACvsIP/MACvsIP.jsx';
 import './App.css';
 
 const SCREENS = {
   dashboard: Dashboard,
   intelligence: MACIntelligence,
   generator: MACGenerator,
+  validator: MACValidator,
+  analyzer: MACAnalyzer,
+  oui: OUILookup,
+  converter: MACConverter,
+  comparison: MACComparison,
+  batch: BatchAnalyzer,
+  structure: MACStructure,
+  macvsip: MACvsIP,
 };
 
 function Shell() {

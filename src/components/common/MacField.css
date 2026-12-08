@@ -1,0 +1,25 @@
+.macfield-row {
+  display: flex;
+  gap: 12px;
+}
+.macfield-row .input {
+  font-size: 17px;
+  letter-spacing: 0.03em;
+}
+.macfield-row .btn {
+  white-space: nowrap;
+  min-width: 130px;
+}
+.macfield-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .macfield-row {
+    flex-direction: column;
+  }
+}

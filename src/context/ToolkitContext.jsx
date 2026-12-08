@@ -24,6 +24,13 @@ export function ToolkitProvider({ children }) {
   const [formError, setFormError] = useState(null);
 
   const history = useHistory();
+  const [events, setEvents] = useState([]);
+
+  const addEvents = useCallback((source, list) => {
+    const now = Date.now();
+    setEvents((cur) => [...cur, ...list.map((e, i) => ({ id: `${now}-${cur.length + i}`, time: now + i, source, kind: e.kind, text: e.text, simulation: true }))].slice(-500));
+  }, []);
+  const clearEvents = useCallback(() => setEvents([]), []);
 
   useEffect(() => {
     const onHash = () => setModule(readHash());
@@ -102,8 +109,11 @@ export function ToolkitProvider({ children }) {
       analyze,
       reopen,
       history,
+      events,
+      addEvents,
+      clearEvents,
     }),
-    [module, navigate, db, dbStatus, dbError, loadDb, macInput, networkInputs, report, formError, analyze, reopen, history],
+    [module, navigate, db, dbStatus, dbError, loadDb, macInput, networkInputs, report, formError, analyze, reopen, history, events, addEvents, clearEvents],
   );
 
   return <ToolkitContext.Provider value={value}>{children}</ToolkitContext.Provider>;
