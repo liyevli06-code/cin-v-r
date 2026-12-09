@@ -1,0 +1,19 @@
+.tb-problems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.tb-problems li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  font-size: 14px;
+}
+.tb-problems .sev-error {
+  border-color: var(--danger);
+}
+.tb-problems .sev-warn {
+  border-color: var(--warn);
+}

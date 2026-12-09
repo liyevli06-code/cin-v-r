@@ -1,0 +1,92 @@
+.nc {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 40%, rgba(77, 163, 255, 0.07), rgba(0, 0, 0, 0.3));
+  touch-action: none;
+  user-select: none;
+}
+.nc-wire {
+  stroke: rgba(120, 160, 255, 0.55);
+  stroke-width: 2.5;
+}
+.nc-hit {
+  stroke: transparent;
+  stroke-width: 16;
+}
+.nc-link.clickable {
+  cursor: pointer;
+}
+.nc-link.clickable:hover .nc-wire {
+  stroke: var(--danger);
+}
+.nc-port-label {
+  fill: var(--muted);
+  font-size: 10px;
+}
+.nc-body {
+  fill: rgba(20, 28, 60, 0.95);
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+.nc-dev.switch .nc-body {
+  stroke: var(--purple);
+}
+.nc-dev.router .nc-body {
+  stroke: #ffb84d;
+}
+.nc-screen {
+  fill: rgba(77, 163, 255, 0.18);
+}
+.nc-port {
+  fill: var(--purple);
+  opacity: 0.8;
+}
+.nc-stand,
+.nc-arrows {
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nc-name {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.nc-sub {
+  fill: var(--muted);
+  font-size: 10.5px;
+}
+.nc-dev {
+  outline: none;
+}
+.nc-dev.movable {
+  cursor: grab;
+}
+.nc-dev:focus-visible .nc-body,
+.nc-dev.selected .nc-body {
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 8px rgba(77, 163, 255, 0.9));
+}
+.nc-dev.active .nc-body {
+  fill: rgba(77, 163, 255, 0.35);
+  filter: drop-shadow(0 0 12px rgba(77, 255, 220, 0.9));
+}
+.nc-dev.connecting .nc-body {
+  stroke-dasharray: 5 3;
+}
+.nc-packet {
+  fill: #4dffdc;
+  filter: drop-shadow(0 0 8px #4dffdc);
+}
+.nc-packet.bcast {
+  fill: #ffb84d;
+  filter: drop-shadow(0 0 8px #ffb84d);
+}
+.nc-packet.arp {
+  fill: #c28bff;
+  filter: drop-shadow(0 0 8px #c28bff);
+}

@@ -21,6 +21,10 @@ import ARPAnalyzer from './components/ARPAnalyzer/ARPAnalyzer.jsx';
 import MACAddressTable from './components/MACAddressTable/MACAddressTable.jsx';
 import InterfaceInspector from './components/InterfaceInspector/InterfaceInspector.jsx';
 import PacketVisualizer from './components/PacketVisualizer/PacketVisualizer.jsx';
+import NetworkSimulator from './components/NetworkSimulator/NetworkSimulator.jsx';
+import TopologyBuilder from './components/TopologyBuilder/TopologyBuilder.jsx';
+import SpoofingSimulator from './components/SpoofingSimulator/SpoofingSimulator.jsx';
+import EventTimeline from './components/EventTimeline/EventTimeline.jsx';
 import './App.css';
 
 const SCREENS = {
@@ -40,6 +44,10 @@ const SCREENS = {
   mactable: MACAddressTable,
   interfaces: InterfaceInspector,
   packet: PacketVisualizer,
+  simulator: NetworkSimulator,
+  topology: TopologyBuilder,
+  spoofing: SpoofingSimulator,
+  timeline: EventTimeline,
 };
 
 function Shell() {

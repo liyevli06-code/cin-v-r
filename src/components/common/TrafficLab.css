@@ -1,0 +1,15 @@
+.tl {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tl-hl {
+  background: rgba(77, 163, 255, 0.18);
+}

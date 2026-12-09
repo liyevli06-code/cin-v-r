@@ -380,3 +380,36 @@ export function stepsToEvents(steps, source) {
   const kindOf = { transit: 'frame', learn: 'mac-learn', violation: 'security', arp: 'arp', flood: 'switch', forward: 'switch', filter: 'switch', route: 'route', deliver: 'frame', drop: 'drop', ignore: 'info', info: 'info' };
   return steps.map((s) => ({ source, kind: s.moved ? 'mac-move' : kindOf[s.type] || 'info', text: s.text }));
 }
+
+/** Kənardan gələn (JSON/localStorage) topologiyanı yoxlayır və təmizləyir. */
+export function sanitizeTopology(obj) {
+  try {
+    if (!obj || !Array.isArray(obj.devices) || !Array.isArray(obj.links)) return { error: 'Fayl topologiya formatında deyil (devices və links massivləri yoxdur).' };
+    if (obj.devices.length > 40) return { error: 'Cihaz sayı 40-dan çox ola bilməz.' };
+    const ids = new Set();
+    const devices = [];
+    for (const d of obj.devices) {
+      if (!d || typeof d.id !== 'string' || !['pc', 'switch', 'router'].includes(d.type)) return { error: 'Cihaz qeydi düzgün deyil (id və ya tip).' };
+      if (ids.has(d.id)) return { error: `Təkrarlanan cihaz id-si: ${d.id}.` };
+      ids.add(d.id);
+      const x = Number(d.x);
+      const y = Number(d.y);
+      const ifs = (Array.isArray(d.interfaces) ? d.interfaces : []).slice(0, 8).map((i) => ({
+        name: String(i.name || 'eth0').slice(0, 12),
+        mac: String(i.mac || '').replace(/[^0-9a-f]/gi, '').toUpperCase(),
+        ip: String(i.ip || '').trim(),
+        prefix: Number.isInteger(Number(i.prefix)) ? Number(i.prefix) : 24,
+      }));
+      if (d.type !== 'switch' && !ifs.length) return { error: `${d.name || d.id}: interfeys yoxdur.` };
+      devices.push({ id: d.id, type: d.type, name: String(d.name || d.id).slice(0, 16), x: Number.isFinite(x) ? Math.max(40, Math.min(760, x)) : 100, y: Number.isFinite(y) ? Math.max(40, Math.min(390, y)) : 100, gateway: d.type === 'pc' ? String(d.gateway || '').trim() : undefined, interfaces: d.type === 'switch' ? [] : ifs });
+    }
+    const links = [];
+    for (const l of obj.links) {
+      if (!l?.a || !l?.b || !ids.has(l.a.dev) || !ids.has(l.b.dev)) return { error: 'Link mövcud olmayan cihaza istinad edir.' };
+      links.push({ id: String(l.id || uid('l')), a: { dev: l.a.dev, iface: String(l.a.iface) }, b: { dev: l.b.dev, iface: String(l.b.iface) } });
+    }
+    return { topo: { devices, links } };
+  } catch {
+    return { error: 'Topologiya oxuna bilmədi.' };
+  }
+}

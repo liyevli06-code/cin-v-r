@@ -34,3 +34,30 @@ test('agent: token və origin qaydaları', async () => {
   assert.equal(health.status, 200);
   server.close();
 });
+
+import { sanitizeTopology, defaultTopology as dt, connectDevices, createDevice, setInterfaceMac } from '../src/utils/netEngine.js';
+test('sanitizeTopology: düzgün və pozuq giriş', () => {
+  assert.ok(sanitizeTopology(JSON.parse(JSON.stringify(dt()))).topo);
+  assert.ok(sanitizeTopology({}).error);
+  assert.ok(sanitizeTopology({ devices: [{ id: 'a', type: 'pc', interfaces: [] }], links: [] }).error);
+  assert.ok(sanitizeTopology({ devices: [], links: [{ a: { dev: 'x' }, b: { dev: 'y' } }] }).error);
+});
+
+test('Spoofing: MAC köçürülməsi və port security', () => {
+  let t = dt();
+  let r = runTraffic(t, newState(), { mode: 'ping', src: 'pc2', dst: 'pc1' });
+  t = setInterfaceMac(t, 'pc3', 'eth0', '020000AA0001');
+  const r2 = runTraffic(t, r.state, { mode: 'ping', src: 'pc3', dst: 'pc2' });
+  assert.ok(r2.steps.some((s) => s.moved));
+  const st = { ...r.state, portSecurity: { sw1: true } };
+  const r3 = runTraffic(t, st, { mode: 'ping', src: 'pc3', dst: 'pc2' });
+  assert.ok(r3.steps.some((s) => s.type === 'violation'));
+});
+
+test('connectDevices: təkrar və öz-özünə', () => {
+  const t = dt();
+  assert.ok(connectDevices(t, 'pc1', 'sw1').error);
+  assert.ok(connectDevices(t, 'pc1', 'pc1').error);
+  const r = createDevice(t, 'router');
+  assert.equal(r.interfaces.length, 2);
+});

@@ -29,10 +29,10 @@ export const MODULES = [
   M('interfaces', 'analysis', 'Interface Inspector', '⎔', 3, 'Şəbəkə interfeysləri (lokal agent ilə).'),
   M('packet', 'analysis', 'Packet Visualizer', '▦', 3, 'Paket strukturunun vizual izahı.'),
 
-  M('simulator', 'lab', 'Network Simulator', '◉', 4, '3 PC + Switch simulyasiyası.', false),
-  M('topology', 'lab', 'Topology Builder', '⬡', 4, 'Öz virtual şəbəkənizi qurun.', false),
-  M('spoofing', 'lab', 'Spoofing Simulator', '☍', 4, 'Virtual MAC dəyişmə simulyasiyası.', false),
-  M('timeline', 'lab', 'Event Timeline', '⏱', 4, 'Şəbəkə hadisələrinin zaman xətti.', false),
+  M('simulator', 'lab', 'Network Simulator', '◉', 4, '3 PC + Switch simulyasiyası.'),
+  M('topology', 'lab', 'Topology Builder', '⬡', 4, 'Öz virtual şəbəkənizi qurun.'),
+  M('spoofing', 'lab', 'Spoofing Simulator', '☍', 4, 'Virtual MAC dəyişmə simulyasiyası.'),
+  M('timeline', 'lab', 'Event Timeline', '⏱', 4, 'Şəbəkə hadisələrinin zaman xətti.'),
 
   M('scanner', 'security', 'Security Scanner', '⛨', 5, 'MAC təhlükəsizlik skaneri.', false),
   M('assistant', 'security', 'AI Network Assistant', '✦', 5, 'Süni intellekt köməkçisi.', false),
