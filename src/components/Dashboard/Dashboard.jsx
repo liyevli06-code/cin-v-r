@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useToolkit } from '../../context/ToolkitContext.jsx';
-import { MODULES, PHASES } from '../../data/modules.js';
+import { MODULES } from '../../data/modules.js';
 import { parseMac } from '../../utils/macUtils.js';
 import useReveal from '../../hooks/useReveal.js';
 import SplitText from '../reactbits/SplitText.jsx';
@@ -37,7 +37,6 @@ export default function Dashboard() {
   const meta = db?.meta;
   const totalPrefixes = meta ? meta.counts['MA-L'] + meta.counts['MA-M'] + meta.counts['MA-S'] : null;
   const ready = MODULES.filter((m) => m.ready && m.id !== 'dashboard');
-  const planned = MODULES.filter((m) => !m.ready);
   const recent = history.entries.slice(0, 4);
 
   return (
@@ -110,7 +109,7 @@ export default function Dashboard() {
       </section>
 
       <section>
-        <h2 className="section-title" data-reveal>Hazır modullar</h2>
+        <h2 className="section-title" data-reveal>Bütün modullar ({ready.length})</h2>
         <div className="grid grid-2">
           {ready.map((m) => (
             <SpotlightCard key={m.id} as="button" className="dash-module" onClick={() => navigate(m.id)} data-reveal>
@@ -150,25 +149,6 @@ export default function Dashboard() {
         </section>
       )}
 
-      <section>
-        <h2 className="section-title" data-reveal>Növbəti mərhələlər</h2>
-        <div className="dash-planned">
-          {Object.entries(PHASES)
-            .filter(([n]) => n !== '1')
-            .map(([n, title]) => (
-              <div className="card dash-phase" key={n} data-reveal>
-                <div className="card-title">{title}</div>
-                <div className="chip-row" style={{ marginTop: 0 }}>
-                  {planned.filter((m) => String(m.phase) === n).map((m) => (
-                    <span className="chip" key={m.id} title={m.description}>
-                      {m.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-        </div>
-      </section>
     </div>
   );
 }

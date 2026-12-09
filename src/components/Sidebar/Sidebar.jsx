@@ -39,8 +39,8 @@ export default function Sidebar({ open, onClose }) {
           ))}
         </nav>
         <div className="sidebar-foot">
-          <div className="sidebar-foot-title">Hazır: Mərhələ 1 + Generator</div>
-          <p>Solğun modullar növbəti mərhələlərdə hazırlanacaq və hələlik açılmır.</p>
+          <div className="sidebar-foot-title">Bütün modullar hazırdır</div>
+          <p>Real məlumat və SİMULYASİYA həmişə ayrıca etiketlənir.</p>
         </div>
       </aside>
     </>
