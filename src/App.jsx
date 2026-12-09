@@ -25,6 +25,10 @@ import NetworkSimulator from './components/NetworkSimulator/NetworkSimulator.jsx
 import TopologyBuilder from './components/TopologyBuilder/TopologyBuilder.jsx';
 import SpoofingSimulator from './components/SpoofingSimulator/SpoofingSimulator.jsx';
 import EventTimeline from './components/EventTimeline/EventTimeline.jsx';
+import SecurityScanner from './components/SecurityScanner/SecurityScanner.jsx';
+import AIAssistant from './components/AIAssistant/AIAssistant.jsx';
+import KnowledgeTest from './components/KnowledgeTest/KnowledgeTest.jsx';
+import LearningMode from './components/LearningMode/LearningMode.jsx';
 import './App.css';
 
 const SCREENS = {
@@ -48,6 +52,10 @@ const SCREENS = {
   topology: TopologyBuilder,
   spoofing: SpoofingSimulator,
   timeline: EventTimeline,
+  scanner: SecurityScanner,
+  assistant: AIAssistant,
+  test: KnowledgeTest,
+  learning: LearningMode,
 };
 
 function Shell() {

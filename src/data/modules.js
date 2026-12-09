@@ -34,10 +34,10 @@ export const MODULES = [
   M('spoofing', 'lab', 'Spoofing Simulator', '☍', 4, 'Virtual MAC dəyişmə simulyasiyası.'),
   M('timeline', 'lab', 'Event Timeline', '⏱', 4, 'Şəbəkə hadisələrinin zaman xətti.'),
 
-  M('scanner', 'security', 'Security Scanner', '⛨', 5, 'MAC təhlükəsizlik skaneri.', false),
-  M('assistant', 'security', 'AI Network Assistant', '✦', 5, 'Süni intellekt köməkçisi.', false),
-  M('test', 'security', 'Knowledge Test', '?', 5, '10 suallıq interaktiv test.', false),
-  M('learning', 'security', 'Learning Mode', '✎', 5, 'Addım-addım dərs rejimi.', false),
+  M('scanner', 'security', 'Security Scanner', '⛨', 5, 'MAC təhlükəsizlik skaneri.'),
+  M('assistant', 'security', 'AI Network Assistant', '✦', 5, 'Süni intellekt köməkçisi.'),
+  M('test', 'security', 'Knowledge Test', '?', 5, '10 suallıq interaktiv test.'),
+  M('learning', 'security', 'Learning Mode', '✎', 5, 'Addım-addım dərs rejimi.'),
 ];
 
 export const getModule = (id) => MODULES.find((m) => m.id === id);

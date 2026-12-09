@@ -61,3 +61,17 @@ test('connectDevices: təkrar və öz-özünə', () => {
   const r = createDevice(t, 'router');
   assert.equal(r.interfaces.length, 2);
 });
+
+import { handleChat } from '../api/_chat-core.js';
+test('AI API: açar yoxdursa açıq mesaj, doğrulama, açar sızmır', async () => {
+  const r = await handleChat({ messages: [{ role: 'user', content: 'salam' }] }, { env: {}, ip: 't1' });
+  assert.equal(r.status, 503);
+  assert.equal(r.json.error, 'not-configured');
+  const bad = await handleChat({ messages: [{ role: 'assistant', content: 'x' }] }, { env: { ANTHROPIC_API_KEY: 'k' }, ip: 't2' });
+  assert.equal(bad.status, 400);
+  let seen;
+  const ok = await handleChat({ messages: [{ role: 'user', content: 'MAC nədir?' }], context: 'ctx' }, { env: { ANTHROPIC_API_KEY: 'secret' }, ip: 't3', fetchImpl: async (u, o) => { seen = { u, o }; return { ok: true, json: async () => ({ content: [{ type: 'text', text: 'cavab' }] }) }; } });
+  assert.equal(ok.json.reply, 'cavab');
+  assert.equal(seen.o.headers['x-api-key'], 'secret');
+  assert.ok(!JSON.stringify(ok.json).includes('secret'));
+});

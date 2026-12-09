@@ -1,0 +1,10 @@
+.kt-bar { height: 6px; border-radius: 6px; background: var(--surface-2); margin: 10px 0 18px; overflow: hidden; }
+.kt-bar span { display: block; height: 100%; background: var(--grad); transition: width 0.3s; }
+.kt-q { font-size: 20px; margin: 0 0 16px; line-height: 1.4; }
+.kt-opts { display: grid; gap: 10px; }
+.kt-opt { text-align: left; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.kt-opt:hover:not(:disabled) { border-color: var(--blue); background: var(--surface-2); }
+.kt-opt.right { border-color: var(--ok); background: rgba(52, 211, 153, 0.15); }
+.kt-opt.wrong { border-color: var(--danger); background: rgba(248, 113, 113, 0.15); }
+.kt-opt:disabled { cursor: default; opacity: 0.7; }
+.kt-score { font-size: 44px; font-weight: 800; margin: 8px 0; }

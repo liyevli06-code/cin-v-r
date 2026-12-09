@@ -1,0 +1,19 @@
+.sc-num {
+  font-size: 32px;
+  font-weight: 800;
+}
+.sc-detail {
+  display: grid;
+  gap: 8px;
+  padding: 6px 0;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+@media (max-width: 720px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
